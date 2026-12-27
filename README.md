@@ -1,5 +1,13 @@
 # Formula One Grand Prix for Windows
 
+**[Download f1gp.exe for Windows (64-bit)](../../releases/download/windows-latest/f1gp.exe)**
+
+![Driving from the cockpit](screenshots/cockpit.png)
+
+| | |
+| --- | --- |
+| ![The chase camera at the start](screenshots/chase.png) | ![The startup menu](screenshots/menu.png) |
+
 A native Windows port of Geoff Crammond's *Formula One Grand Prix*
 (MicroProse, 1991), written in C17 from the original Amiga release.
 
@@ -24,25 +32,32 @@ Each image is a standard 880 KB (901,120-byte) ADF. Any name ending in
 disk 2 should be 582,992 bytes with SHA-256
 `6876346ed0c19d0bb3a1858cd526c472a81112e3c6f274502c86aa28861de833`.
 
-**To build:** CMake, and Visual Studio 2022 or later with **Desktop
-development with C++**. A ready-built `f1gp.exe` is also on the
-[releases](../../releases/tag/windows-latest) page.
+## Set up the game
 
-## Setup
+1. Save `f1gp.exe` in its own folder.
+2. Create a `data` folder beside it.
+3. Put the game in `data`, in either of these ways:
+   - **Disk images:** copy the four ADF files into `data`. The game reads
+     straight from them.
+   - **Extracted files:** copy the files off all four disks into `data`,
+     merging folders with the same name and keeping all subfolders. Any
+     ADF tool works.
+4. Double-click `f1gp.exe` to play.
 
-1. Put the four ADF files in `data/`.
-2. Build and run:
-   ```powershell
-   cmake -S . -B build -A x64
-   cmake --build build --config Release --parallel
-   .\build\f1gp.exe
-   ```
+```text
+f1gp.exe
+data/
+  Formula.One.Grand.Prix.1of4.adf     the disk images,
+  Formula.One.Grand.Prix.2of4.adf
+  Formula.One.Grand.Prix.3of4.adf
+  Formula.One.Grand.Prix.4of4.adf
+  f1gp                                or the extracted files
+  frontend
+  ...
+```
 
-The game plays straight from the disk images in `data/`. If a file has
-been extracted to `data/`, it uses that instead.
-
-To extract the files instead, which needs Python 3, run
-`python tools/extract.py`. This writes them all to `data/`.
+You can mix the two: a file extracted to `data` is used in place of the
+copy on the disk image.
 
 ## Options
 
@@ -53,10 +68,9 @@ Without options the game plays exactly as the original.
 | `--season <file>` | Load a season of teams, drivers, cars and settings from an F1GP-Ed datafile (`.f1gp`) |
 | `--fix-bugs` | Fix the bugs of the original game listed below |
 
-For example, `.\build\f1gp.exe --season 2026.f1gp --fix-bugs`.
+For example, `f1gp.exe --season 2026.f1gp --fix-bugs`.
 
-`extract.py` also writes `data/1991.f1gp`, the original season in this
-format. Datafiles from F1GP-Ed 2.00 onwards work. The datafile's frame
+Datafiles from F1GP-Ed 2.00 onwards work. The datafile's frame
 rate setting is ignored, so the game always runs at its original rate.
 
 ## Fixed bugs
@@ -91,18 +105,23 @@ The guide's other reports are not changed:
   patches were studied for the options.
 - **Andy Clarke**, for the 2026 season datafile used to test `--season`.
 
+## Build from source
+
+Install CMake and Visual Studio 2022 or later with **Desktop development
+with C++**. Put the four ADF files in `data/`, then from the repository
+root run
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
+.\build\f1gp.exe
+```
+
 ## Layout
 
 | Folder | Contents |
 | --- | --- |
 | `data` | Your disk images, and any files extracted from them (not included) |
+| `screenshots` | The pictures in this README |
 | `src` | The game and the Windows host |
-| `tools` | Disk extraction, disassembly, Ghidra and IDA scripts |
-| `docs` | Notes on the port |
 | `build` | Build output |
-
-## More
-
-- [Playing and tools](docs/guide.md): controls and the Ghidra and IDA workflows.
-- [Intro and menus](docs/frontend.md)
-- [Race sessions and car physics](docs/race.md)
