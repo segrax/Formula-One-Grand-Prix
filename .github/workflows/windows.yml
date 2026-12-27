@@ -21,11 +21,14 @@ jobs:
       - name: Build
         run: cmake --build build --config Release --parallel
 
-      - name: Upload Windows executable
+      - name: Package Windows build
+        run: .\package.cmd
+
+      - name: Upload Windows ZIP
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: f1gp-windows-x64
-          path: build/f1gp.exe
+          path: build/f1gp.zip
           if-no-files-found: error
 
   publish:
@@ -39,7 +42,7 @@ jobs:
         with:
           name: f1gp-windows-x64
 
-      - name: Publish the latest Windows executable
+      - name: Publish the latest Windows ZIP
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -55,9 +58,9 @@ jobs:
           tag=windows-latest
           if gh release view "$tag" >/dev/null; then
             gh api --method PATCH "repos/$GH_REPO/git/refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
-            gh release upload "$tag" f1gp.exe --clobber
+            gh release upload "$tag" f1gp.zip --clobber
           else
-            gh release create "$tag" f1gp.exe --target "$GITHUB_SHA" \
+            gh release create "$tag" f1gp.zip --target "$GITHUB_SHA" \
               --title "Latest Windows build (64-bit)" \
               --notes "Requires the four Amiga disk images of the original game. See the README for setup instructions."
           fi

@@ -4,13 +4,18 @@ cd /d "%~dp0"
 set "PATH=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer;%PATH%"
 if not defined VSCMD_VER for /f "usebackq delims=" %%i in (`vswhere -latest -products * -property installationPath`) do call "%%i\Common7\Tools\VsDevCmd.bat" -arch=x64 -no_logo
 if errorlevel 1 exit /b 1
-if not defined VSCMD_VER echo Cannot find Visual Studio with the C++ tools.& exit /b 1
+if not defined VSCMD_VER (
+    echo Cannot find Visual Studio with the C++ tools.
+    exit /b 1
+)
 cd /d "%~dp0"
 if not exist build\obj mkdir build\obj
 set "cc=cl /nologo /std:c17 /W4 /O2 /D_CRT_SECURE_NO_WARNINGS /Isrc /Isrc\race /Isrc\frontend /Isrc\circuits"
 %cc% /Fo:build\obj\ /Fe:build\f1gp.exe src\windows.c src\wave.c src\file_window.c src\window_checks.c src\frontend\celebration.c src\data_file.c src\patches.c src\launcher.c src\camera.c src\circuits\mirrors.c src\game_file.c src\race\car_file.c src\menu.c src\options.c src\setup.c src\requester.c src\results.c src\season_file.c src\files.c src\race\event.c src\race\standings.c src\race\session.c src\race\driving.c src\race\contact.c src\race\turns.c src\race\service.c src\race\pit.c src\race\opponents.c src\race\timing.c src\race\sound.c src\race\replay.c src\cockpit.c src\pit_display.c src\messages.c src\pit_monitor.c src\cars.c src\circuits\scenery.c src\circuits\view.c src\frontend\frontend.c src\frontend\audio.c src\frontend\drivers.c src\circuits\circuit.c src\race\powertrain.c user32.lib gdi32.lib comdlg32.lib winmm.lib /link /subsystem:windows
 if errorlevel 1 exit /b 1
 if /i "%1"=="--test" call :tests %2
+if errorlevel 1 exit /b 1
+call "%~dp0package.cmd"
 exit /b %errorlevel%
 
 :tests

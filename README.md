@@ -1,6 +1,6 @@
 # Formula One Grand Prix for Windows
 
-**[Download f1gp.exe for Windows (64-bit)](../../releases/download/windows-latest/f1gp.exe)**
+**[Download f1gp.zip for Windows (64-bit)](../../releases/download/windows-latest/f1gp.zip)**
 
 ![Driving from the cockpit](screenshots/cockpit.png)
 
@@ -17,8 +17,9 @@ every function can be checked against the disassembly.
 
 ## What you need
 
-**The game disks.** No game files are included. You need the four disk
-images of the English Amiga release, made from your own copy of the game:
+The ZIP includes `f1gp.exe` and the optional season file `data/1991.f1gp`.
+You still need the four disk images from your own copy of the English
+Amiga release.
 
 | File | Disk |
 | --- | --- |
@@ -34,19 +35,20 @@ disk 2 should be 582,992 bytes with SHA-256
 
 ## Set up the game
 
-1. Save `f1gp.exe` in its own folder.
-2. Create a `data` folder beside it.
-3. Put the game in `data`, in either of these ways:
+1. Extract `f1gp.zip` into its own folder, keeping the `data` folder beside
+   `f1gp.exe`.
+2. Add the game files to that `data` folder in either of these ways:
    - **Disk images:** copy the four ADF files into `data`. The game reads
      straight from them.
    - **Extracted files:** copy the files off all four disks into `data`,
      merging folders with the same name and keeping all subfolders. Any
      ADF tool works.
-4. Double-click `f1gp.exe` to play.
+3. Double-click `f1gp.exe` to play.
 
 ```text
 f1gp.exe
 data/
+  1991.f1gp                           included in the ZIP
   Formula.One.Grand.Prix.1of4.adf     the disk images,
   Formula.One.Grand.Prix.2of4.adf
   Formula.One.Grand.Prix.3of4.adf
@@ -68,7 +70,8 @@ Without options the game plays exactly as the original.
 | `--season <file>` | Load a season of teams, drivers, cars and settings from an F1GP-Ed datafile (`.f1gp`) |
 | `--fix-bugs` | Fix the bugs of the original game listed below |
 
-For example, `f1gp.exe --season 2026.f1gp --fix-bugs`.
+To use the included season, run `.\f1gp.exe --season data\1991.f1gp`
+from the extracted folder. Add `--fix-bugs` to enable the fixes below.
 
 Datafiles from F1GP-Ed 2.00 onwards work. The datafile's frame
 rate setting is ignored, so the game always runs at its original rate.
@@ -107,21 +110,25 @@ The guide's other reports are not changed:
 
 ## Build from source
 
-Install CMake and Visual Studio 2022 or later with **Desktop development
-with C++**. Put the four ADF files in `data/`, then from the repository
-root run
+Install Visual Studio 2022 or later with **Desktop development with C++**.
+From the repository root, run `.\build.cmd`. It builds `build/f1gp.exe`
+and uses Windows `tar.exe` to create `build/f1gp.zip` with just the
+executable and `data/1991.f1gp`. You only need the Amiga files to play
+or run tests.
+
+To build and package with CMake instead, run
 
 ```powershell
 cmake -S . -B build -A x64
 cmake --build build --config Release --parallel
-.\build\f1gp.exe
+.\package.cmd
 ```
 
 ## Layout
 
 | Folder | Contents |
 | --- | --- |
-| `data` | Your disk images, and any files extracted from them (not included) |
+| `data` | The included 1991 season file and your own disk images or extracted files |
 | `screenshots` | The pictures in this README |
 | `src` | The game and the Windows host |
 | `build` | Build output |
